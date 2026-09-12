@@ -6,15 +6,14 @@ backgroundColor: #fff
 ---
 
 # 📽️ Engineering the AI Stack
-## From Next-Token Prediction to Autonomous Agents
+## From Next-Token Prediction to Autonomous Agentic Systems
 
-**Presenter:** [Your Name]
-**Topic:** The Full-Stack AI Lifecycle
+**The Journey:** Brain $\rightarrow$ Knowledge $\rightarrow$ Action $\rightarrow$ Security
 
 ---
 
-# 🗺️ The Big Picture: Human vs. AI
-**The AI Stack is a mirror of human cognition.**
+# 🗺️ The Global Analogy
+**AI is a mirror of human cognition.**
 
 ```mermaid
 flowchart TD
@@ -38,14 +37,14 @@ flowchart TD
 ---
 
 # 🧠 Module 1: The LLM Brain
-**It' idea: Statistics, not Magic.**
+**Statistics, not Magic.**
 
-- **Tokens**: AI sees numbers (tokens), not words.
+- **Tokens**: AI sees numeric patterns, not letters.
 - **Next-Token Prediction**: The model asks: *"What is the most likely next piece of text?"*
-- **Context Window**: The "Short-Term Memory." Once a token leaves the window, it is forgotten.
+- **Context Window**: The "Short-Term Memory."
 - **Temperature**: 
-  - `0.0` $\rightarrow$ Precise, Deterministic, Boring.
-  - `1.0` $\rightarrow$ Creative, Random, Risky.
+  - `0.0` $\rightarrow$ Precise, Deterministic.
+  - `1.0` $\rightarrow$ Creative, Random.
 
 ---
 
@@ -56,20 +55,18 @@ flowchart TD
 | :--- | :--- | :--- |
 | **Analogy** | Giving a student a textbook | Sending them to medical school |
 | **Speed** | Instant | Slow (Days/Weeks) |
-| **Permanence** | Temporary (Session only) | Permanent (Weight change) |
-| **Cost** | Token cost per request | GPU Compute cost |
+| **Permanence** | Temporary | Permanent |
 
 **The Pro Tip: LoRA (Low-Rank Adaptation)**
-Instead of training the whole brain, we add tiny "Adapter" layers. 
-**Result:** 1% of the parameters, 99% of the performance.
+We freeze the "Big Brain" and train tiny "Adapter" layers. 
+**Result:** 1% of the compute, 99% of the performance.
 
 ---
 
 # 🔍 Module 3: Grounding (RAG)
 **Solving the Hallucination Problem.**
 
-**The Problem:** LLMs lie when they don't know the answer.
-**The Solution: RAG (Retrieval-Augmented Generation)**
+**RAG (Retrieval-Augmented Generation)** gives the AI an "Open Book."
 
 ```mermaid
 flowchart LR
@@ -81,19 +78,16 @@ flowchart LR
     LLM --> A[Fact-Based Answer]
 ```
 
-- **Embeddings**: Converting meaning into a coordinate in space.
-- **Vector DB**: Searching by *meaning*, not keywords.
-
 ---
 
 # 🛠️ Module 4: Agency & MCP
 **From "Chatting" to "Doing."**
 
-**Agentic Loop (ReAct):**
+**The Agentic Loop (ReAct):**
 `Thought` $\rightarrow$ `Action` $\rightarrow$ `Observation` $\rightarrow$ `Repeat`
 
 **The MCP (Model Context Protocol):**
-A universal "USB port" for AI. Instead of building 100 custom connectors for 100 tools, we use one standard protocol to link LLMs to any database or API.
+A universal "USB port" for AI. Instead of custom connectors for every tool, we use one standard to link LLMs to any database or API.
 
 ---
 
@@ -104,16 +98,6 @@ A universal "USB port" for AI. Instead of building 100 custom connectors for 100
 2. **Deterministic Guardrails**: 
    - **Rule**: Never let an LLM do math or logic.
    - **Solution**: Use the LLM to *write* the script, use Python to *run* it.
-
-```mermaid
-flowchart TD
-    In[User Input] --> LLM[LLM Planner]
-    LLM --> Dec{Need Calculation?}
-    Dec -->|Yes| Py[Run Python Script]
-    Dec -->|No| Text[Generate Text]
-    Py --> Out[Verified Result]
-    Text --> Out
-```
 
 ---
 
