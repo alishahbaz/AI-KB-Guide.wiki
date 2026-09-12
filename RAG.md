@@ -1,18 +1,30 @@
-# 🔍 RAG: Retrieval-Augmented Generation
+# 🔍 RAG & Vector DBs
 
-RAG transforms an LLM from a "Closed-Book" student (relying on memory) to an "Open-Book" student (relying on a library).
+**RAG (Retrieval-Augmented Generation)** is the industry standard for connecting LLMs to private or real-time data.
 
-## The Vector Pipeline
-1. **Chunking**: Break a 100-page PDF into 500-word pieces.
-2. **Embedding**: Use a model (like `text-embedding-3-small`) to turn that text into a vector (e.g., `[0.12, -0.05, 0.88...]`).
-3. **Indexing**: Store that vector in a database (Pinecone, Weaviate, Milvus).
-4. **Querying**: When a user asks a question, embed the question and find the closest vectors in the DB.
+## The Problem: Hallucinations
+LLMs are trained on a snapshot of the web. When they don't know a fact, they "hallucinate" a plausible-sounding lie. RAG solves this by providing a **Source of Truth**.
 
-## Hallucination Mitigation
-RAG reduces hallucinations by forcing the model to use **grounding**.
-**The "Grounding" Prompt:**
-> "Answer the question using ONLY the provided context. If the answer is not in the context, say 'I do not know'. Do not use your internal knowledge."
+## The RAG Workflow
+```mermaid
+flowchart TD
+    S[Source Documents] --> C[Chunking]
+    C --> E[Embedding Model]
+    E --> V[(Vector Database)]
+    
+    U[User Question] --> UE[Embedding Model]
+    UE --> VS[Similarity Search]
+    V --> VS
+    VS --> Context[Retrieve Top Chunks]
+    Context --> P[Augmented Prompt]
+    P --> LLM[LLM]
+    LLM --> Ans[Grounded Answer]
+```
 
-## Advanced RAG Patterns
-- **Hybrid Search**: Combining Keyword search (BM25) with Semantic search (Vectors).
-- **Reranking**: Retrieving 20 documents, but using a second, smaller model to pick the best 3.
+## Key Technical Concepts
+- **Embeddings**: Turning a piece of text into a list of numbers (a vector). Similar meanings = similar numbers.
+- **Cosine Similarity**: The math used to find the "closest" vector to the user's question.
+- **Chunking**: Splitting a 100-page PDF into small, overlapping segments so the LLM doesn't get overwhelmed.
+
+---
+[Next: Tools & Agents](Agents)
