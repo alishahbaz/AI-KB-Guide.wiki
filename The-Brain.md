@@ -27,3 +27,6 @@ sequenceDiagram
 Think of the context window as the **RAM** of the AI.
 - Everything (System Prompt + History + RAG Context + Current Question) must fit here.
 - If the window is 128k tokens and you send 129k, the first 1k are deleted.
+
+---
+[Next: Adaptation & Tuning](Adaptation)
